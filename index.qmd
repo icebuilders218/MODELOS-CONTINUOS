@@ -1077,7 +1077,7 @@ grid.arrange(g1_exp, g2_exp, ncol = 2)
 
 ------------------------------------------------------------------------
 
-## App Interactiva — Simulador TCL
+#Simulador TCL
 
 La siguiente aplicación interactiva permite explorar el Teorema del Límite Central para cinco distribuciones: **Uniforme, Binomial, Poisson, Hipergeométrica y Exponencial**. Podés ajustar el tamaño de muestra, el número de simulaciones y los parámetros propios de cada distribución.
 
