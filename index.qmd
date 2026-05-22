@@ -1,174 +1,55 @@
 ---
 title: "VARIABLES ALEATORIAS Y DISTRIBUCIONES DE PROBABILIDAD"
 subtitle: "TALLER N° 2"
-author: "Julian Barreto <br> Grabiel Molina <br> Erick Jan"
+author:
+  - name: "Julian Barreto <br> Gabriel Molina <br> Erick Jan"
+    affiliation: "Universidad del Tolima"
+    affiliation-url: "https://www.ut.edu.co/"
 date: today
 lang: es
+title-block-banner: "#50faf4"
 
 runtime: shiny
 
 format:
   html:
-    theme: cosmo
+    page-layout: full
+    fontsize: 14pt
     toc: true
     toc-location: right
     toc-depth: 4
     number-sections: true
-    smooth-scroll: true
     code-fold: true
     code-summary: "Ver código"
-    fontsize: 13pt
+    theme: dark
+    highlight-style: monokai
     html-math-method: katex
-    page-layout: article
-    include-in-header:
-      text: |
-        <style>
-          /* ── FONDO Y TEXTO GENERAL ── */
-          body {
-            background-color: #ffffff !important;
-            color: #222222 !important;
-            font-family: "Segoe UI", Arial, sans-serif;
-          }
+    smooth-scroll: true
+    link-external-newwindow: true
+    code-overflow: scroll
+    favicon: favicon.ico
 
-          /* ── HEADER ROJO TIPO PROFE ── */
-          #quarto-header,
-          .quarto-title-banner,
-          header.quarto-title-block {
-            background-color: #C0392B !important;
-            color: #ffffff !important;
-            padding: 28px 40px 22px 40px !important;
-          }
-          .quarto-title h1.title,
-          .quarto-title .title {
-            color: #ffffff !important;
-            font-size: 2.4em !important;
-            font-weight: 900 !important;
-            letter-spacing: 1px;
-            margin-bottom: 4px;
-          }
-          .quarto-title .subtitle {
-            color: #f5c6c6 !important;
-            font-size: 1.1em !important;
-            font-weight: 400 !important;
-          }
+editor: visual
 
-          /* ── LOGO UT — esquina superior derecha fijo ── */
-          body::after {
-            content: "";
-            display: block;
-            position: fixed;
-            top: 14px;
-            right: 22px;
-            width: 80px;
-            height: 80px;
-            background-image: url("ut_logo.png");
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            z-index: 9999;
-          }
-
-          /* ── METADATOS DE AUTOR ── */
-          .quarto-title-meta {
-            background-color: #ffffff;
-            padding: 18px 0 10px 0;
-            color: #444 !important;
-          }
-          .quarto-title-meta-heading {
-            font-size: 0.72em !important;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #888 !important;
-            font-weight: 600;
-          }
-          .quarto-title-meta-contents p,
-          .quarto-title-meta-contents a {
-            color: #222 !important;
-            font-size: 0.95em;
-          }
-
-          /* ── SIDEBAR TOC ── */
-          #quarto-sidebar,
-          .sidebar.toc-left {
-            background-color: #f8f9fa !important;
-            border-left: 3px solid #C0392B;
-          }
-          .sidebar-item-text,
-          .sidebar nav a {
-            color: #333 !important;
-            font-size: 0.88em;
-          }
-          .sidebar nav a:hover {
-            color: #C0392B !important;
-          }
-          .sidebar nav a.active {
-            color: #C0392B !important;
-            font-weight: 700;
-          }
-
-          /* ── ENCABEZADOS DE SECCIÓN ── */
-          h1, h2 {
-            color: #C0392B !important;
-            border-bottom: 2px solid #e8c5c5;
-            padding-bottom: 5px;
-          }
-          h3, h4 {
-            color: #1a1a2e !important;
-          }
-
-          /* ── CONTENIDO PRINCIPAL ── */
-          #quarto-content,
-          .page-layout-article,
-          main.content {
-            background-color: #ffffff !important;
-          }
-
-          /* ── TABSETS ── */
-          .panel-tabset .nav-tabs .nav-link.active {
-            background-color: #C0392B !important;
-            color: #fff !important;
-            border-color: #C0392B !important;
-          }
-          .panel-tabset .nav-tabs .nav-link {
-            color: #C0392B !important;
-          }
-
-          /* ── CÓDIGO ── */
-          pre, code {
-            background-color: #f4f4f4 !important;
-            border-left: 3px solid #C0392B;
-          }
-
-          /* ── TABLA DE CONTENIDO (kable) ── */
-          table {
-            border-collapse: collapse;
-            width: auto;
-          }
-          th {
-            background-color: #C0392B !important;
-            color: #ffffff !important;
-          }
-          tr:nth-child(even) {
-            background-color: #fdf0f0;
-          }
-
-          /* ── SEPARADORES ── */
-          hr {
-            border-top: 1px solid #e8c5c5;
-          }
-        </style>
-
-execute:
-  warning: false
-  message: false
+knitr:
+  opts_chunk:
+    message: false
+    warning: false
+    fig.align: center
+    fig.width: 6
+    fig.height: 6
+    out.width: "70%"
 ---
 
-```{r setup, include=FALSE}
+```{r setup}
+options(
+  knitr.table.format = "html",
+  scipen = 999
+)
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 library(tidyverse)
 library(kableExtra)
 library(dplyr)
-
 ```
 
 ```{=html}
@@ -177,7 +58,17 @@ library(dplyr)
 </div>
 ```
 
-# .Activar paquetes
+```{=html}
+<style>
+body{
+  background-color:#f7f6ed;
+  font-size:130%;
+  text-align:justify;
+}
+</style>
+```
+
+# Activar Paquetes {.unnumbered}
 
 ```{r paquetes}
 library(tidyverse)
